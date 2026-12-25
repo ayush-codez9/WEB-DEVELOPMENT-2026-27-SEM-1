@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABES Engineering College - Temporary ID Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #d9dee3;
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 20px;
+    }     
+
+    /* Card Container (Standard Landscape ID Card Ratio) */
+    .id-card {
+      width: 560px;
+      height: 360px;
+      background: #ffffff;
+      border: 1px solid #bdbdbd;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Top Maroon Header */
+    .card-header {
+      background: linear-gradient(180deg, #4b1216 0%, #5e181d 100%);
+      color: #ffffff;
+      padding: 12px 18px 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      flex-shrink: 0;
+    }
+
+    .logo-top-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e6b84c;
+      letter-spacing: 0.8px;
+      margin-bottom: 2px;
+    }
+
+    .logo-bottom-text {
+      font-size: 7px;
+      color: #e6b84c;
+      margin-top: 2px;
+    }
+
+    .college-title-block {
+      flex: 1;
+    }
+
+    .college-name {
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .college-subtitles {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #e5d4d5;
+      margin-top: 3px;
+      padding: 0 6px;
+    }
+
+    /* Contact Info Strip */
+    .contact-strip {
+      text-align: center;
+      padding: 5px 12px 4px;
+      font-size: 8.6px;
+      font-weight: 700;
+      color: #1f1f1f;
+      line-height: 1.4;
+    }
+
+    /* Main Content Area */
+    .card-body {
+      flex: 1;
+      padding: 4px 18px 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+    }
+
+    /* Left Side: Form Details */
+    .details-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .fields-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: baseline;
+      font-size: 13px;
+      color: #1a1a1a;
+    }
+
+    .field-label {
+      font-weight: 700;
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+
+    .session-row .field-label {
+      color: #6b1a20;
+      font-size: 13.5px;
+    }
+
+    .dotted-line {
+      flex: 1;
+      border-bottom: 1.5px dotted #222222;
+      position: relative;
+      height: 16px;
+      display: flex;
+      align-items: flex-end;
+      padding-left: 8px;
+    }
+
+    .session-row .dotted-line {
+      flex: 0 0 115px;
+      border-bottom: 1.5px solid #333333;
+    }
+
+    /* Handwritten Text Styling */
+    .handwritten {
+      font-family: 'Kalam', 'Segoe Print', cursive;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1c2430;
+      line-height: 1;
+      transform: translateY(2px);
+      white-space: nowrap;
+    }
+
+    /* Blue Ink Verification Signature Overlay */
+    .blue-signature {
+      position: absolute;
+      left: 225px;
+      bottom: 18px;
+      width: 110px;
+      height: 75px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    /* Right Side: Photo & Authorised Signatory */
+    .right-column {
+      width: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2px;
+    }
+
+    .photo-box {
+      width: 120px;
+      height: 145px;
+      border: 1.5px solid #999999;
+      background-color: #2f3b4c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Footer Signatures */
+    .footer-left {
+      margin-top: 10px;
+    }
+
+    .sign-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1f1f1f;
+    }
+
+    .validity-note {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #2c2c2c;
+      margin-top: 2px;
+    }
+
+    .footer-right {
+      width: 100%;
+      text-align: center;
+      padding-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="id-card">
+    <!-- Top Header -->
+    <div class="card-header">
+      <div class="logo-box">
+        <span class="logo-top-text">ABES</span>
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-label="ABES Emblem">
+          <circle cx="32" cy="32" r="28" fill="none" stroke="#e6b84c" stroke-width="3.5" />
+          <circle cx="32" cy="32" r="20" fill="none" stroke="#e6b84c" stroke-width="2" />
+          <polygon points="32,16 37,28 50,28 40,36 44,48 32,40 20,48 24,36 14,28 27,28" fill="#e6b84c" />
+        </svg>
+        <span class="logo-bottom-text">Est. 2000</span>
+      </div>
+
+      <div class="college-title-block">
+        <div class="college-name">ABES Engineering College</div>
+        <div class="college-subtitles">
+          <span>(Autonomous College)</span>
+          <span>(College Code - 032)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Address & Contact Line -->
+    <div class="contact-strip">
+      <div>19th KM Stone, NH-09, Ghaziabad - 201009, UP, India.</div>
+      <div>Ph.: 0120-7135112, 9999889341, Fax : 0120-7135115, Email : info@abes.ac.in, Website : www.abes.ac.in</div>
+    </div>
+
+    <!-- Main Body -->
+    <div class="card-body">
+      <div class="details-section">
+        <div class="fields-list">
+          <div class="field-row session-row">
+            <span class="field-label">Session</span>
+            <span class="dotted-line"><span class="handwritten">2026-27</span></span>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label">Admission Number</span>
+            <span class="dotted-line"><span class="handwritten">2026B02310003</span></span>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label">Name</span>
+            <span class="dotted-line"><span class="handwritten">Ayush Roshan</span></span>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label">Father's Name</span>
+            <span class="dotted-line"><span class="handwritten"></span></span>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label">Course</span>
+            <span class="dotted-line"><span class="handwritten">B.Tech - ELCE</span></span>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label">Day Scholar/Hosteller</span>
+            <span class="dotted-line"><span class="handwritten">H</span></span>
+          </div>
+
+          <div class="field-row">
+            <span class="field-label">Issuing Date*</span>
+            <span class="dotted-line"><span class="handwritten">07/08/26</span></span>
+          </div>
+        </div>
+
+        <div class="footer-left">
+          <div class="sign-label">Sign. of Verifying Authority</div>
+          <div class="validity-note">*Valid for max. 3 months from date of issuing</div>
+        </div>
+      </div>
+
+      <!-- Optional Blue Ink Signature Graphic -->
+      <svg class="blue-signature" viewBox="0 0 120 90" fill="none" stroke="#1d56c4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M25,75 C30,45 45,15 55,20 C62,24 40,60 48,65 C55,69 68,42 75,45 C80,47 72,62 82,58 C90,55 95,40 105,35" />
+        <path d="M15,58 C45,52 80,48 110,45" />
+      </svg>
+
+      <!-- Right Column: Photo & Authorised Signatory -->
+      <div class="right-column">
+        <div class="photo-box">
+          <!-- Replace the SVG below with: <img src="student-photo.jpg" alt="Student Photo" /> -->
+          <svg width="70" height="70" viewBox="0 0 24 24" fill="#cbd5e1" aria-label="Photo Placeholder">
+            <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+          </svg>
+        </div>
+
+        <div class="footer-right">
+          <div class="sign-label">Authorised Signatory</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
