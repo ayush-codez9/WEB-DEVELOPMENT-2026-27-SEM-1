@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Navigation Menu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    /* 1. BLOCK: Takes up the full width */
+    header {
+      display: block;
+      background-color: #222;
+      color: white;
+      padding: 15px 20px;
+      overflow: hidden;
+    }
+
+    /* 2. FLOAT: Moves logo to the left and menu to the right */
+    .logo {
+      float: left;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav {
+      float: right;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* 3. INLINE: Places list items on the same line */
+    nav ul li {
+      display: inline;
+    }
+
+    /* 4. INLINE-BLOCK: Stays on the same line, but allows padding/width/height */
+    nav ul li a {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+      padding: 8px 15px;
+      background-color: #444;
+      border-radius: 4px;
+      margin-left: 5px;
+    }
+
+    nav ul li a:hover {
+      background-color: #007bff;
+    }
+
+    /* 5. CLEAR: Stops content from wrapping around the floated elements above */
+    .content {
+      clear: both;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">MyWebsite</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="content">
+    <h2>Welcome to My Website</h2>
+    <p>This navigation menu demonstrates block, inline, inline-block, float, and clear in CSS.</p>
+  </div>
+
+</body>
+</html>
