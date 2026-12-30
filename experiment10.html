@@ -1,85 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Navigation Menu</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 8 - Student Profile Cards</title>
+    <style>
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
 
-    /* 1. BLOCK: Takes up the full width */
-    header {
-      display: block;
-      background-color: #222;
-      color: white;
-      padding: 15px 20px;
-      overflow: hidden;
-    }
+        .container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            border: 2px solid #000;
+            padding: 30px;
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 900px;
+        }
 
-    /* 2. FLOAT: Moves logo to the left and menu to the right */
-    .logo {
-      float: left;
-      font-size: 22px;
-      font-weight: bold;
-    }
+        .card {
+            background-color: #ffffff;
+            width: 240px;
+            padding: 25px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
 
-    nav {
-      float: right;
-    }
+        .avatar {
+            width: 75px;
+            height: 75px;
+            background-color: #007bff;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
 
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
+        .card h3 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+            color: #111111;
+        }
 
-    /* 3. INLINE: Places list items on the same line */
-    nav ul li {
-      display: inline;
-    }
-
-    /* 4. INLINE-BLOCK: Stays on the same line, but allows padding/width/height */
-    nav ul li a {
-      display: inline-block;
-      color: white;
-      text-decoration: none;
-      padding: 8px 15px;
-      background-color: #444;
-      border-radius: 4px;
-      margin-left: 5px;
-    }
-
-    nav ul li a:hover {
-      background-color: #007bff;
-    }
-
-    /* 5. CLEAR: Stops content from wrapping around the floated elements above */
-    .content {
-      clear: both;
-      padding: 20px;
-    }
-  </style>
+        .card p {
+            margin: 3px 0;
+            font-size: 14px;
+            color: #555555;
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <div class="logo">MyWebsite</div>
-    <nav>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#courses">Courses</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+    <div class="container">
+        <div class="card">
+            <div class="avatar">JK</div>
+            <h3>Jeet Kumar</h3>
+            <p>B.Tech - CSE</p>
+            <p>Roll No: 21CS1007</p>
+            <p>1st Year</p>
+        </div>
 
-  <div class="content">
-    <h2>Welcome to My Website</h2>
-    <p>This navigation menu demonstrates block, inline, inline-block, float, and clear in CSS.</p>
-  </div>
+        <div class="card">
+            <div class="avatar">AR</div>
+            <h3>Asha Rani</h3>
+            <p>B.Tech - IT</p>
+            <p>Roll No: 21IT1012</p>
+            <p>1st Year</p>
+        </div>
+
+        <div class="card">
+            <div class="avatar">RK</div>
+            <h3>Rohit Kumar</h3>
+            <p>B.Tech - ECE</p>
+            <p>Roll No: 21EC1009</p>
+            <p>1st Year</p>
+        </div>
+    </div>
 
 </body>
 </html>
